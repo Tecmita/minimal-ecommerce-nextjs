@@ -2,10 +2,9 @@ import ProductGrid from "./components/ProductGrid";
 import {
   getProducts,
   getProductByCategory,
-  getCategories,
 } from "../services/product.services";
 import ProductFilter from "./components/ProductFilter";
-import { Product } from "../types/Product";
+import type { Product } from "../types/Product";
 
 interface Props {
   searchParams: Promise<{
@@ -28,17 +27,19 @@ export default async function ProductsPage({ searchParams }: Props) {
     product.title.toLowerCase().includes(query),
   );
 
-  const categories = await getCategories();
-
   return (
-    <>
-      <div className="flex flex-col bg-gray-200">
-        <div className="flex items-center gap-5 py-4 px-16">
-          <h1>Productos</h1>
-          <ProductFilter initialQuery={query} categories={categories} />
+    <main className="min-h-screen bg-gray-50">
+      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <h1 className="text-3xl font-bold tracking-tight text-gray-900">
+            Productos
+          </h1>
+
+          <ProductFilter initialQuery={query} />
         </div>
+
         <ProductGrid products={filteredProducts} />
-      </div>
-    </>
+      </section>
+    </main>
   );
 }
