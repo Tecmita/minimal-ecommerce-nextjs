@@ -14,6 +14,12 @@ export interface Order{
     customer: CustomerInfo;
     items: CartItem[];
     total: number;
-    status: "confirmed";
+    status: OrderStatus;
 }
+export type OrderStatus =
+| "pending"
+| "confirmed"
+| "cancelled"
+| "shipped"
+| "delivered";
 
